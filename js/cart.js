@@ -216,6 +216,13 @@ function renderTotalsHtml(summary) {
   </div>`;
 }
 
+function renderCouponForm() {
+  return `<form id="coupon-form" class="mb-5 flex gap-2">
+    <input name="coupon" value="${esc(appliedCouponCode)}" class="${UI.input} text-sm uppercase" placeholder="${esc(t("coupon_placeholder"))}">
+    <button type="submit" class="${UI.btnSecondary} shrink-0 text-sm">${esc(t("coupon_apply"))}</button>
+  </form>`;
+}
+
 // Ici on dessine le contenu du tiroir panier
 export function renderCartDrawer() {
   const body = document.getElementById("cart-drawer-body");
@@ -249,10 +256,7 @@ export function renderCartPage() {
         <div class="${UI.card} p-5 lg:col-span-2">${renderLinesHtml(summary)}</div>
         <div class="${UI.card} h-fit p-6">
           <h2 class="mb-4 font-display text-lg uppercase">${esc(t("cart_summary"))}</h2>
-          <form id="coupon-form" class="mb-5 flex gap-2">
-            <input name="coupon" value="${esc(appliedCouponCode)}" class="${UI.input} text-sm uppercase" placeholder="${esc(t("coupon_placeholder"))}">
-            <button type="submit" class="${UI.btnSecondary} shrink-0 text-sm">${esc(t("coupon_apply"))}</button>
-          </form>
+          ${renderCouponForm()}
           ${renderTotalsHtml(summary)}
           <a href="#/checkout" class="${UI.btnPrimary} mt-6 w-full">${esc(t("cart_checkout"))}</a>
           <p class="mt-3 text-center text-xs text-[var(--muted)]">${esc(t("cart_free_shipping_from", { amount: formatDH(summary.freeThreshold) }))}</p>
@@ -352,6 +356,7 @@ export function renderCheckoutPage() {
         <div class="mb-4 space-y-2 border-b border-[var(--border)] pb-4 text-sm">
           ${summary.lines.map(l => `<div class="flex justify-between gap-2"><span class="line-clamp-1">${esc(productName(l.product))} ×${l.qty}</span><span class="shrink-0 font-bold">${esc(formatDH(l.lineTotal))}</span></div>`).join("")}
         </div>
+        ${renderCouponForm()}
         ${renderTotalsHtml(summary)}
       </div>
     </div>
