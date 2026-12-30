@@ -98,7 +98,7 @@ export function renderCoachPage() {
   if (!settings.coachEnabled) {
     return `<section class="mx-auto max-w-xl px-4 py-16 text-center">
       <div class="${UI.card} p-10">
-        <div class="mb-3 text-5xl">🦍</div>
+        <div class="mb-3 text-5xl"><i class="ti ti-barbell" aria-hidden="true"></i></div>
         <h1 class="font-display text-2xl uppercase">${esc(t("coach_title"))}</h1>
         <p class="mt-3 text-[var(--text-soft)]">${esc(t("coach_disabled"))}</p>
       </div>
@@ -143,11 +143,11 @@ export function renderCoachPage() {
           <label class="${UI.label}">${esc(t("coach_monthly_budget"))}</label>
           <input type="number" name="budget" min="150" max="5000" step="50" value="850" class="${UI.input}">
         </div>
-        <button type="submit" class="${UI.btnPrimary} w-full">🦍 ${esc(t("coach_calc"))}</button>
+        <button type="submit" class="${UI.btnPrimary} w-full"><i class="ti ti-calculator" aria-hidden="true"></i> ${esc(t("coach_calc"))}</button>
       </form>
       <div id="coach-results" class="${UI.card} flex flex-col justify-center p-6 lg:col-span-3">
         <div class="py-12 text-center text-[var(--text-soft)]">
-          <div class="mb-3 text-6xl">📊</div>
+          <div class="mb-3 text-6xl"><i class="ti ti-chart-bar" aria-hidden="true"></i></div>
           <p class="font-bold">${esc(t("coach_form_hint"))}</p>
         </div>
       </div>
@@ -202,7 +202,7 @@ export function bindCoachForm() {
             <span class="font-extrabold text-[var(--accent)]">${esc(formatDH(s.price))}</span>
           </div>`).join("")}
         </div>
-        <button type="button" data-action="coach-add-stack" class="${UI.btnPrimary} mt-5 w-full">🛒 ${esc(t("coach_add_stack"))}</button>` : `<p class="text-sm text-[var(--muted)]">${esc(t("coach_increase_budget"))}</p>`}
+        <button type="button" data-action="coach-add-stack" class="${UI.btnPrimary} mt-5 w-full"><i class="ti ti-shopping-cart" aria-hidden="true"></i> ${esc(t("coach_add_stack"))}</button>` : `<p class="text-sm text-[var(--muted)]">${esc(t("coach_increase_budget"))}</p>`}
       </div>`;
     bindImageFallbacks(out);
 
@@ -242,7 +242,7 @@ export function renderComparePage() {
   if (!products.length) {
     return `<section class="mx-auto max-w-4xl px-4 py-16 text-center">
       <div class="${UI.card} p-10">
-        <div class="mb-3 text-5xl">⚖️</div>
+        <div class="mb-3 text-5xl"><i class="ti ti-scale" aria-hidden="true"></i></div>
         <h1 class="font-display text-3xl uppercase">${esc(t("compare_title"))}</h1>
         <p class="mt-3 text-[var(--text-soft)]">${esc(t("compare_empty"))}</p>
         <a href="#/shop" class="${UI.btnPrimary} mt-6">${esc(t("cart_continue"))}</a>
@@ -271,7 +271,7 @@ export function renderComparePage() {
         <tbody>
           ${row(t("filter_brand"), p => esc(p.brand))}
           ${row(t("compare_price"), p => `<span class="text-[var(--accent)] font-extrabold">${esc(formatDH(getEffectivePrice(p)))}</span>`)}
-          ${row(t("compare_rating"), p => `★ ${p.rating} (${p.reviewsCount || 0})`)}
+          ${row(t("compare_rating"), p => `<i class="ti ti-star-filled" aria-hidden="true"></i> ${p.rating} (${p.reviewsCount || 0})`)}
           ${row(t("compare_stock"), p => esc(String(p.stock)))}
           ${row(t("compare_servings"), p => p.servings ? esc(String(p.servings)) : "-")}
           ${row(t("compare_protein_per_serving"), p => p.proteinPerServing ? p.proteinPerServing + " g" : "-")}

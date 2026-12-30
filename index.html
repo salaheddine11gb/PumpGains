@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; font-src 'self' data: https://cdn.jsdelivr.net; connect-src 'self'; object-src 'none'; base-uri 'self';">
   <meta name="description" content="PumpGains Maroc — Complements de musculation, materiel de force, accessoires et vetements de sport. Livraison partout au Maroc.">
   <title>PumpGains — كول باش تولي غوووووول</title>
   <link rel="icon" type="image/png" href="assets/brand/pumpgains-favicon.png">
   <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.64.0/dist/tabler-icons.min.css">
   <script src="libs/tailwind.js"></script>
   <script src="libs/chart.umd.min.js" defer></script>
   <script src="libs/gsap.min.js" defer></script>
@@ -46,20 +47,20 @@
         </select>
 
         <button type="button" data-action="toggle-theme" id="theme-toggle-btn" aria-label="Changer le thème" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-2)] text-base transition hover:border-[var(--accent)] cursor-pointer">
-          <span id="theme-icon">☀️</span>
+          <span id="theme-icon"><i class="ti ti-sun" aria-hidden="true"></i></span>
         </button>
 
         <a href="#/account" id="header-user-btn" class="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-xs font-bold text-[var(--text)] transition hover:border-[var(--accent)]">
-          <span>👤</span>
+          <i class="ti ti-user" aria-hidden="true"></i>
           <span id="header-user-label" data-i18n="nav_login">Connexion</span>
         </a>
 
         <button type="button" data-action="open-cart" id="header-cart-btn" aria-label="Ouvrir le panier" class="relative inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 text-sm font-extrabold text-[#0A0D08] transition hover:brightness-110 active:scale-95 cursor-pointer">
-          <span>🛒</span>
+          <i class="ti ti-shopping-cart" aria-hidden="true"></i>
           <span id="cart-badge" class="rounded-full bg-[#0A0D08] px-1.5 py-0.5 text-[11px] font-black text-[var(--accent)]">0</span>
         </button>
 
-        <button type="button" data-action="toggle-mobile-menu" aria-label="Menu" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-2)] text-lg lg:hidden cursor-pointer">☰</button>
+        <button type="button" data-action="toggle-mobile-menu" aria-label="Menu" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-2)] text-lg lg:hidden cursor-pointer"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
       </div>
     </div>
 
@@ -108,20 +109,20 @@
       </div>
     </div>
     <div class="mx-auto mt-10 flex max-w-7xl flex-col items-center justify-between gap-2 border-t border-[var(--border)] px-4 pt-6 text-xs text-[var(--muted)] sm:flex-row">
-      <p>© <span id="footer-year">2026</span> <span id="footer-store-name">PumpGains</span>. <span data-i18n="footer_rights">Tous droits reserves.</span></p>
+      <p><i class="ti ti-copyright" aria-hidden="true"></i> <span id="footer-year">2026</span> <span id="footer-store-name">PumpGains</span>. <span data-i18n="footer_rights">Tous droits reserves.</span></p>
       <p data-i18n="footer_tech">Propulsé par HTML5 · Tailwind CSS · Modules JavaScript · stockage local</p>
     </div>
   </footer>
 
   <nav id="mobile-bottom-nav" aria-label="Navigation mobile" class="no-print pg-glass fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-[var(--border)] py-2 lg:hidden">
-    <a href="#/" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-[var(--text-soft)]"><span class="text-lg">🏠</span><span data-i18n="nav_home">Accueil</span></a>
-    <a href="#/shop" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-[var(--text-soft)]"><span class="text-lg">🏋️</span><span data-i18n="nav_shop">Boutique</span></a>
-    <a href="#/coach" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-[var(--text-soft)]"><span class="text-lg">🦍</span><span data-i18n="nav_coach">Gorilla Coach</span></a>
-    <button type="button" data-action="open-cart" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-[var(--accent)] cursor-pointer"><span class="text-lg">🛒</span><span data-i18n="nav_cart">Panier</span></button>
-    <a href="#/account" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-[var(--text-soft)]"><span class="text-lg">👤</span><span data-i18n="nav_account">Compte</span></a>
+    <a href="#/" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-[var(--text-soft)]"><i class="ti ti-home text-lg" aria-hidden="true"></i><span data-i18n="nav_home">Accueil</span></a>
+    <a href="#/shop" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-[var(--text-soft)]"><i class="ti ti-barbell text-lg" aria-hidden="true"></i><span data-i18n="nav_shop">Boutique</span></a>
+    <a href="#/coach" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-[var(--text-soft)]"><i class="ti ti-user-star text-lg" aria-hidden="true"></i><span data-i18n="nav_coach">Gorilla Coach</span></a>
+    <button type="button" data-action="open-cart" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-[var(--accent)] cursor-pointer"><i class="ti ti-shopping-cart text-lg" aria-hidden="true"></i><span data-i18n="nav_cart">Panier</span></button>
+    <a href="#/account" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-[var(--text-soft)]"><i class="ti ti-user text-lg" aria-hidden="true"></i><span data-i18n="nav_account">Compte</span></a>
   </nav>
 
-  <a id="wa-float" href="https://wa.me/212776470690" target="_blank" rel="noopener noreferrer" aria-label="Support WhatsApp" class="no-print fixed bottom-20 end-4 z-30 flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] text-2xl text-white shadow-xl transition hover:scale-110 lg:bottom-6 lg:end-6">💬</a>
+  <a id="wa-float" href="https://wa.me/212776470690" target="_blank" rel="noopener noreferrer" aria-label="Support WhatsApp" class="no-print fixed bottom-20 end-4 z-30 flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] text-2xl text-white shadow-xl transition hover:scale-110 lg:bottom-6 lg:end-6"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></a>
 
   <div id="cart-drawer" class="no-print fixed inset-0 z-50 pointer-events-none" aria-hidden="true">
     <div id="cart-drawer-backdrop" data-action="close-cart" class="pg-drawer-backdrop absolute inset-0 bg-black/65"></div>

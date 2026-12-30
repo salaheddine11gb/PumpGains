@@ -4,7 +4,7 @@ import { productDescription, productName, reviewComment } from "./catalog-i18n.j
 import { catName, getLang, localizedSetting, optionLabel, t } from "./i18n.js";
 import { categoriesRepo, getEffectivePrice, getFlashPumpProducts, getGorillaRank, getSettings, ordersRepo, productsRepo, reviewsRepo, usersRepo } from "./storage.js";
 import { getCompareIds } from "./coach.js";
-import { animateCounter, bindImageFallbacks, calcPumpScore, calcSupplementMetrics, clampNumber, debounce, esc, formatDate, formatDH, observeReveals, showToast, starsText } from "./utils.js";
+import { animateCounter, bindImageFallbacks, calcPumpScore, calcSupplementMetrics, clampNumber, debounce, esc, formatDate, formatDH, observeReveals, showToast, starsText, tablerIcon } from "./utils.js";
 
 let shopState = { q: "", cat: "", brand: "", goal: "", maxPrice: 3000, inStock: false, minRating: 0, sort: "default", view: "grid", page: 1 };
 let countdownTimer = null;
@@ -68,18 +68,18 @@ function renderProductCard(p, flashIds = [], listMode = false) {
         <img src="${esc(p.image)}" alt="${esc(name)}" data-fallback-name="${esc(name)}" data-fallback-cat="${esc(catName(p.category))}" loading="lazy" class="h-full w-full object-cover transition duration-500 hover:scale-105">
       </a>
       <div class="absolute start-2 top-2 flex flex-col gap-1">
-        ${isFlash ? `<span class="${UI.badge} bg-[var(--accent)] text-[#0A0D08]">⚡ FLASH -20%</span>` : ""}
+        ${isFlash ? `<span class="${UI.badge} bg-[var(--accent)] text-[#0A0D08]"><i class="ti ti-bolt" aria-hidden="true"></i> FLASH -20%</span>` : ""}
         ${pct > 0 && !isFlash ? `<span class="${UI.badge} bg-red-600 text-white">-${pct}%</span>` : ""}
       </div>
       <div class="absolute end-2 top-2 flex flex-col gap-1">
-        <button type="button" data-action="wish-toggle" data-id="${esc(p.id)}" aria-label="Favori" class="flex h-8 w-8 items-center justify-center rounded-full bg-black/65 text-sm ${isWish ? "text-red-500" : "text-white"} backdrop-blur hover:scale-110 cursor-pointer">${isWish ? "♥" : "♡"}</button>
-        <button type="button" data-action="compare-toggle" data-id="${esc(p.id)}" aria-label="Comparer" class="flex h-8 w-8 items-center justify-center rounded-full ${isCmp ? "bg-[var(--accent)] text-[#0A0D08]" : "bg-black/65 text-white"} text-xs font-bold backdrop-blur hover:scale-110 cursor-pointer">⚖</button>
+        <button type="button" data-action="wish-toggle" data-id="${esc(p.id)}" aria-label="Favori" class="flex h-8 w-8 items-center justify-center rounded-full bg-black/65 text-sm ${isWish ? "text-red-500" : "text-white"} backdrop-blur hover:scale-110 cursor-pointer"><i class="ti ti-heart${isWish ? "-filled" : ""}" aria-hidden="true"></i></button>
+        <button type="button" data-action="compare-toggle" data-id="${esc(p.id)}" aria-label="Comparer" class="flex h-8 w-8 items-center justify-center rounded-full ${isCmp ? "bg-[var(--accent)] text-[#0A0D08]" : "bg-black/65 text-white"} text-xs font-bold backdrop-blur hover:scale-110 cursor-pointer"><i class="ti ti-scale" aria-hidden="true"></i></button>
       </div>
     </div>
     <div class="flex flex-1 flex-col ${listMode ? "" : "p-4"}">
       <div class="flex items-center justify-between gap-2 text-[11px] font-bold uppercase text-[var(--muted)]">
         <span>${esc(p.brand)}</span>
-        <span class="text-amber-400">★ ${p.rating}</span>
+        <span class="text-amber-400"><i class="ti ti-star-filled" aria-hidden="true"></i> ${p.rating}</span>
       </div>
       <a href="#/product/${esc(p.id)}" class="mt-1 line-clamp-2 font-bold text-[var(--text)] hover:text-[var(--accent)]">${esc(name)}</a>
       ${listMode ? `<p class="mt-1 line-clamp-2 text-xs text-[var(--text-soft)]">${esc(productDescription(p))}</p>` : ""}
@@ -114,7 +114,7 @@ export function renderHomePage() {
 
   const catCards = categories.map(c => `
     <a href="#/shop" data-action="pick-cat" data-cat="${esc(c.id)}" class="${UI.card} pg-glow group flex flex-col items-center gap-2 p-4 text-center">
-      <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-2xl transition group-hover:scale-110">${esc(c.icon || "💪")}</div>
+      <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-2xl transition group-hover:scale-110">${tablerIcon(c.icon || "barbell")}</div>
       <span class="text-xs font-extrabold leading-tight sm:text-sm">${esc(catName(c))}</span>
     </a>`).join("");
 
@@ -124,13 +124,13 @@ export function renderHomePage() {
     <div class="pointer-events-none absolute -top-32 end-0 h-96 w-96 rounded-full bg-[#A3E635]/20 blur-[120px]"></div>
     <div class="mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 lg:grid-cols-2 lg:py-16">
       <div class="hero-stagger">
-        <span class="inline-flex items-center gap-2 rounded-full border border-[#A3E635]/40 bg-[#A3E635]/10 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#A3E635]">⚡ ${esc(t("hero_badge"))}</span>
+        <span class="inline-flex items-center gap-2 rounded-full border border-[#A3E635]/40 bg-[#A3E635]/10 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#A3E635]"><i class="ti ti-bolt" aria-hidden="true"></i> ${esc(t("hero_badge"))}</span>
         <h1 class="mt-4 font-display text-4xl uppercase leading-[1.03] sm:text-6xl">${esc(heroTitle)}</h1>
         <p class="mt-3 text-2xl font-extrabold text-[#A3E635] sm:text-3xl">${esc(t("brand_slogan"))}</p>
         <p class="mt-4 max-w-xl text-base text-neutral-300 sm:text-lg">${esc(heroSubtitle)}</p>
         <div class="mt-7 flex flex-wrap gap-3">
-          <a href="#/shop" class="${UI.btnPrimary} px-6 py-3 text-base">🔥 ${esc(t("hero_cta_shop"))}</a>
-          <a href="#/coach" class="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3 text-base font-bold text-white transition hover:border-[#A3E635] hover:text-[#A3E635]">🦍 ${esc(t("hero_cta_coach"))}</a>
+          <a href="#/shop" class="${UI.btnPrimary} px-6 py-3 text-base"><i class="ti ti-flame" aria-hidden="true"></i> ${esc(t("hero_cta_shop"))}</a>
+          <a href="#/coach" class="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3 text-base font-bold text-white transition hover:border-[#A3E635] hover:text-[#A3E635]"><i class="ti ti-barbell" aria-hidden="true"></i> ${esc(t("hero_cta_coach"))}</a>
         </div>
         <div class="mt-10 grid grid-cols-2 gap-4 border-t border-white/10 pt-6 sm:grid-cols-4">
           <div><div class="font-display text-2xl text-[#A3E635]" data-counter="${allProducts.length}">0</div><div class="text-xs text-neutral-400">${esc(t("stat_products"))}</div></div>
@@ -166,7 +166,7 @@ export function renderHomePage() {
     <div class="mx-auto max-w-7xl px-4">
       <div class="mb-7 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span class="${UI.badge} bg-[var(--accent)] text-[#0A0D08]">⚡ -20%</span>
+          <span class="${UI.badge} bg-[var(--accent)] text-[#0A0D08]"><i class="ti ti-bolt" aria-hidden="true"></i> -20%</span>
           <h2 class="mt-2 font-display text-2xl uppercase sm:text-3xl">${esc(t("sec_flash"))}</h2>
           <p class="text-sm text-[var(--text-soft)]">${esc(t("sec_flash_sub"))}</p>
         </div>
@@ -201,11 +201,11 @@ export function renderHomePage() {
   <section class="pg-reveal mx-auto max-w-7xl px-4 py-14">
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       ${[
-        ["🚚", t("benefit_delivery_t"), t("benefit_delivery_d")],
-        ["💬", t("benefit_wa_t"), t("benefit_wa_d")],
-        ["💵", t("benefit_cod_t"), t("benefit_cod_d")],
-        ["🏆", t("benefit_quality_t"), t("benefit_quality_d")]
-      ].map(([ic, title, desc]) => `<div class="${UI.card} p-5"><div class="text-3xl">${ic}</div><h3 class="mt-3 font-bold">${esc(title)}</h3><p class="mt-1 text-sm text-[var(--text-soft)]">${esc(desc)}</p></div>`).join("")}
+        ["truck-delivery", t("benefit_delivery_t"), t("benefit_delivery_d")],
+        ["brand-whatsapp", t("benefit_wa_t"), t("benefit_wa_d")],
+        ["cash", t("benefit_cod_t"), t("benefit_cod_d")],
+        ["rosette-discount-check", t("benefit_quality_t"), t("benefit_quality_d")]
+      ].map(([ic, title, desc]) => `<div class="${UI.card} p-5"><div class="text-3xl">${tablerIcon(ic)}</div><h3 class="mt-3 font-bold">${esc(title)}</h3><p class="mt-1 text-sm text-[var(--text-soft)]">${esc(desc)}</p></div>`).join("")}
     </div>
     <div class="mt-12 rounded-3xl border border-[var(--accent)]/40 bg-[var(--surface)] p-8 text-center">
       <h2 class="font-display text-2xl uppercase sm:text-3xl">${esc(t("newsletter_t"))}</h2>
@@ -307,9 +307,9 @@ export function renderShopPage() {
       <div><label class="${UI.label}">${esc(t("filter_goal"))}</label><select id="flt-goal" class="${UI.input} py-2 text-sm"><option value="">${esc(t("filter_all"))}</option>${goalOpts}</select></div>
       <div><label class="${UI.label}">${esc(t("filter_rating"))}</label><select id="flt-rating" class="${UI.input} py-2 text-sm">
         <option value="0" ${shopState.minRating === 0 ? "selected" : ""}>${esc(t("filter_all"))}</option>
-        <option value="4" ${shopState.minRating === 4 ? "selected" : ""}>4 ★+</option>
-        <option value="4.5" ${shopState.minRating === 4.5 ? "selected" : ""}>4.5 ★+</option>
-        <option value="4.8" ${shopState.minRating === 4.8 ? "selected" : ""}>4.8 ★+</option>
+        <option value="4" ${shopState.minRating === 4 ? "selected" : ""}>4+</option>
+        <option value="4.5" ${shopState.minRating === 4.5 ? "selected" : ""}>4.5+</option>
+        <option value="4.8" ${shopState.minRating === 4.8 ? "selected" : ""}>4.8+</option>
       </select></div>
       <div><label class="${UI.label}">${esc(t("filter_price_max"))}: <span id="flt-price-val">${shopState.maxPrice}</span> DH</label><input id="flt-price" type="range" min="50" max="3000" step="50" value="${shopState.maxPrice}" class="w-full accent-[var(--accent)]"></div>
       <div><label class="${UI.label}">${esc(t("sort_label"))}</label><select id="flt-sort" class="${UI.input} py-2 text-sm">
@@ -330,7 +330,7 @@ export function renderShopPage() {
       <p id="shop-count" class="text-sm font-bold text-[var(--text-soft)]"></p>
       <div class="flex gap-1.5">
         <button type="button" data-view="grid" class="shop-view-btn rounded-lg border px-3 py-1.5 text-xs font-bold cursor-pointer">⊞ ${esc(t("shop_grid_view"))}</button>
-        <button type="button" data-view="list" class="shop-view-btn rounded-lg border px-3 py-1.5 text-xs font-bold cursor-pointer">☰ ${esc(t("shop_list_view"))}</button>
+        <button type="button" data-view="list" class="shop-view-btn rounded-lg border px-3 py-1.5 text-xs font-bold cursor-pointer"><i class="ti ti-list" aria-hidden="true"></i> ${esc(t("shop_list_view"))}</button>
       </div>
     </div>
 
@@ -369,7 +369,7 @@ export function bindShopInteractions() {
 
     if (!slice.length) {
       grid.className = "";
-      grid.innerHTML = `<div class="${UI.card} py-16 text-center"><div class="text-5xl mb-3">🔍</div><p class="font-bold text-[var(--text-soft)]">${esc(t("shop_empty"))}</p></div>`;
+      grid.innerHTML = `<div class="${UI.card} py-16 text-center"><div class="text-5xl mb-3"><i class="ti ti-search" aria-hidden="true"></i></div><p class="font-bold text-[var(--text-soft)]">${esc(t("shop_empty"))}</p></div>`;
       pagEl.innerHTML = "";
       return;
     }
@@ -481,9 +481,9 @@ export function renderProductPage(id) {
         ${p.options && p.options.length ? `<div class="mt-5"><label class="${UI.label}">${esc(t("option_label"))}</label><select id="detail-option" class="${UI.input} max-w-xs">${p.options.map(o => `<option value="${esc(o)}">${esc(optionLabel(o))}</option>`).join("")}</select></div>` : ""}
         <div class="mt-6 flex flex-wrap items-center gap-3">
           <input id="detail-qty" type="number" min="1" max="${Math.max(1, p.stock)}" value="1" class="${UI.input} w-24 text-center font-bold">
-          <button type="button" data-action="add-cart-detail" data-id="${esc(p.id)}" ${p.stock <= 0 ? "disabled" : ""} class="${UI.btnPrimary} flex-1 py-3">🛒 ${esc(t("add_to_cart"))}</button>
-          <button type="button" data-action="wish-toggle" data-id="${esc(p.id)}" class="${UI.btnSecondary} px-4 py-3 ${isWish ? "text-red-500" : ""}">${isWish ? "♥" : "♡"}</button>
-          <button type="button" data-action="compare-toggle" data-id="${esc(p.id)}" class="${UI.btnSecondary} px-4 py-3">⚖</button>
+          <button type="button" data-action="add-cart-detail" data-id="${esc(p.id)}" ${p.stock <= 0 ? "disabled" : ""} class="${UI.btnPrimary} flex-1 py-3"><i class="ti ti-shopping-cart" aria-hidden="true"></i> ${esc(t("add_to_cart"))}</button>
+          <button type="button" data-action="wish-toggle" data-id="${esc(p.id)}" class="${UI.btnSecondary} px-4 py-3 ${isWish ? "text-red-500" : ""}"><i class="ti ti-heart${isWish ? "-filled" : ""}" aria-hidden="true"></i></button>
+          <button type="button" data-action="compare-toggle" data-id="${esc(p.id)}" class="${UI.btnSecondary} px-4 py-3"><i class="ti ti-scale" aria-hidden="true"></i></button>
         </div>
       </div>
     </div>
@@ -496,7 +496,7 @@ export function renderProductPage(id) {
       ${user ? `<form id="review-form" data-pid="${esc(p.id)}" class="mt-6 space-y-3 border-t border-[var(--border)] pt-5">
         <div class="flex flex-wrap items-center gap-3">
           <label class="text-sm font-bold">${esc(t("review_add"))}</label>
-          <select name="rating" class="${UI.input} w-28 py-1.5 text-sm"><option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option><option value="2">2 ★</option><option value="1">1 ★</option></select>
+          <select name="rating" class="${UI.input} w-28 py-1.5 text-sm"><option value="5">5/5</option><option value="4">4/5</option><option value="3">3/5</option><option value="2">2/5</option><option value="1">1/5</option></select>
         </div>
         <textarea name="comment" required rows="2" class="${UI.input}" placeholder="${esc(t("review_placeholder"))}"></textarea>
         <button type="submit" class="${UI.btnPrimary} text-sm">${esc(t("review_submit"))}</button>
@@ -559,7 +559,7 @@ export function renderAccountPage() {
     <div class="${UI.card} mb-8 border-[var(--accent)]/40 bg-[var(--surface)] p-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <span class="text-4xl">${rank.current.icon}</span>
+          <span class="text-4xl">${tablerIcon(rank.current.icon)}</span>
           <div>
             <p class="text-xs font-extrabold uppercase tracking-wider text-[var(--accent)]">${esc(t("acc_rank"))}</p>
             <h2 class="font-display text-2xl">${esc(rName)} (${rank.current.discount}% ${esc(t("rank_discount_auto"))})</h2>
@@ -606,7 +606,7 @@ export function renderAccountPage() {
               <p class="mt-1 text-sm text-[var(--text-soft)]">${esc(t("account_order_item_count", { count: o.items.length }))} · <strong>${esc(formatDH(o.total))}</strong></p>
               <div class="mt-3 flex flex-wrap gap-2">
                 <button type="button" data-action="reorder" data-order-id="${esc(o.id)}" class="${UI.btnSecondary} py-1.5 text-xs">${esc(t("acc_reorder"))}</button>
-                <button type="button" data-action="download-pdf" data-order-id="${esc(o.id)}" class="${UI.btnSecondary} py-1.5 text-xs">📄 ${esc(t("acc_invoice"))}</button>
+                <button type="button" data-action="download-pdf" data-order-id="${esc(o.id)}" class="${UI.btnSecondary} py-1.5 text-xs"><i class="ti ti-file-type-pdf" aria-hidden="true"></i> ${esc(t("acc_invoice"))}</button>
               </div>
             </div>`).join("")}
           </div>`}

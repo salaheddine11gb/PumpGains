@@ -183,7 +183,7 @@ export function closeCartDrawer() {
 function renderLinesHtml(summary) {
   if (!summary.lines.length) {
     return `<div class="py-12 text-center">
-      <div class="mb-3 text-5xl">🦍</div>
+      <div class="mb-3 text-5xl"><i class="ti ti-barbell" aria-hidden="true"></i></div>
       <p class="font-bold text-[var(--text-soft)]">${esc(t("cart_empty"))}</p>
       <a href="#/shop" data-action="close-cart" class="${UI.btnPrimary} mt-5">${esc(t("cart_continue"))}</a>
     </div>`;
@@ -303,7 +303,7 @@ export function renderCheckoutPage() {
   if (!user) {
     return `<section class="mx-auto max-w-lg px-4 py-16 text-center">
       <div class="${UI.card} p-8">
-        <div class="mb-3 text-5xl">🔒</div>
+        <div class="mb-3 text-5xl"><i class="ti ti-lock" aria-hidden="true"></i></div>
         <h1 class="font-display text-2xl uppercase">${esc(t("required_login"))}</h1>
         <p class="mt-2 text-sm text-[var(--text-soft)]">${esc(t("checkout_login_hint"))}</p>
         <div class="mt-6 flex justify-center gap-3">
@@ -323,8 +323,8 @@ export function renderCheckoutPage() {
         <p class="mt-2 text-lg font-extrabold text-[var(--accent)]">${esc(lastOrder.code)} · ${esc(formatDH(lastOrder.total))}</p>
         <p class="mt-2 text-sm text-[var(--text-soft)]">${esc(t("checkout_saved_hint"))}</p>
         <div class="mt-6 flex flex-wrap justify-center gap-3">
-          <a href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" class="${UI.btnPrimary}">💬 ${esc(t("checkout_wa_btn"))}</a>
-          <button type="button" data-action="download-pdf" data-order-id="${esc(lastOrder.id)}" class="${UI.btnSecondary}">📄 ${esc(t("checkout_pdf_btn"))}</button>
+          <a href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" class="${UI.btnPrimary}"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i> ${esc(t("checkout_wa_btn"))}</a>
+          <button type="button" data-action="download-pdf" data-order-id="${esc(lastOrder.id)}" class="${UI.btnSecondary}"><i class="ti ti-file-type-pdf" aria-hidden="true"></i> ${esc(t("checkout_pdf_btn"))}</button>
           <a href="#/account" data-action="clear-last-order" class="${UI.btnSecondary}">${esc(t("acc_orders"))}</a>
         </div>
       </div>
@@ -347,9 +347,9 @@ export function renderCheckoutPage() {
         <div><label class="${UI.label}">${esc(t("field_city"))}</label><select name="city" class="${UI.input}">${cityOpts}</select></div>
         <div><label class="${UI.label}">${esc(t("field_address"))}</label><input name="address" required value="${esc(user.address || "")}" class="${UI.input}" placeholder="${esc(t("checkout_address_hint"))}"></div>
         <div><label class="${UI.label}">${esc(t("field_note"))}</label><textarea name="note" rows="3" class="${UI.input}" placeholder="${esc(t("checkout_note_hint"))}"></textarea></div>
-        <div class="rounded-xl border border-[var(--accent)]/40 bg-[var(--accent-soft)] p-3.5 text-sm font-bold text-[var(--text)]">💵 ${esc(t("checkout_cod"))}</div>
+        <div class="rounded-xl border border-[var(--accent)]/40 bg-[var(--accent-soft)] p-3.5 text-sm font-bold text-[var(--text)]"><i class="ti ti-cash" aria-hidden="true"></i> ${esc(t("checkout_cod"))}</div>
         <p id="checkout-error" class="hidden rounded-lg bg-red-500/15 px-3 py-2 text-sm font-semibold text-red-400" role="alert"></p>
-        <button type="submit" class="${UI.btnPrimary} w-full py-3.5 text-base">💬 ${esc(t("checkout_confirm"))}</button>
+        <button type="submit" class="${UI.btnPrimary} w-full py-3.5 text-base"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i> ${esc(t("checkout_confirm"))}</button>
       </form>
       <div class="${UI.card} h-fit p-6">
         <h2 class="mb-4 font-display text-lg uppercase">${esc(t("pdf_order"))}</h2>

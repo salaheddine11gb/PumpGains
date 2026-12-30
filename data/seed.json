@@ -1,15 +1,15 @@
  {
   "categories": [
-    {"id":"cat1","name":"Proteines","icon":"🥛","description":"Whey, isolate, caseine, vegetales, mass gainers et barres.","custom":false},
-    {"id":"cat2","name":"Creatine & Performance","icon":"⚡","description":"Creatine, pre-workouts, citrulline et boosters de force.","custom":false},
-    {"id":"cat3","name":"Acides amines & Recup","icon":"🧬","description":"BCAA, EAA, glutamine, ZMA et collagene.","custom":false},
-    {"id":"cat4","name":"Vitamines & Sante","icon":"🛡️","description":"Multivitamines, omega 3, magnesium, D3 et articulation.","custom":false},
-    {"id":"cat5","name":"Bruleurs & Poids","icon":"🔥","description":"L-carnitine, CLA, matcha et formules seche.","custom":false},
-    {"id":"cat6","name":"Halteres & Poids libres","icon":"🏋️","description":"Halteres hexagonaux, kettlebells, barres et disques.","custom":false},
-    {"id":"cat7","name":"Bancs, Barres & Cardio","icon":"🥊","description":"Bancs, racks, cordes a sauter, tapis et ab wheels.","custom":false},
-    {"id":"cat8","name":"Accessoires Musculation","icon":"🧤","description":"Gants, ceintures, sangles, bandes et genouilleres.","custom":false},
-    {"id":"cat9","name":"Vetements & Chaussures","icon":"👕","description":"T-shirts compression, hoodies, shorts et training.","custom":false},
-    {"id":"cat10","name":"Sacs, Shakers & Hydratation","icon":"🎒","description":"Shakers PumpGains, gourdes 2.2L et sacs de sport.","custom":false}
+    {"id":"cat1","name":"Proteines","icon":"milk","description":"Whey, isolate, caseine, vegetales, mass gainers et barres.","custom":false},
+    {"id":"cat2","name":"Creatine & Performance","icon":"bolt","description":"Creatine, pre-workouts, citrulline et boosters de force.","custom":false},
+    {"id":"cat3","name":"Acides amines & Recup","icon":"dna","description":"BCAA, EAA, glutamine, ZMA et collagene.","custom":false},
+    {"id":"cat4","name":"Vitamines & Sante","icon":"shield-check","description":"Multivitamines, omega 3, magnesium, D3 et articulation.","custom":false},
+    {"id":"cat5","name":"Bruleurs & Poids","icon":"flame","description":"L-carnitine, CLA, matcha et formules seche.","custom":false},
+    {"id":"cat6","name":"Halteres & Poids libres","icon":"barbell","description":"Halteres hexagonaux, kettlebells, barres et disques.","custom":false},
+    {"id":"cat7","name":"Bancs, Barres & Cardio","icon":"barbell","description":"Bancs, racks, cordes a sauter, tapis et ab wheels.","custom":false},
+    {"id":"cat8","name":"Accessoires Musculation","icon":"hand-grab","description":"Gants, ceintures, sangles, bandes et genouilleres.","custom":false},
+    {"id":"cat9","name":"Vetements & Chaussures","icon":"shirt","description":"T-shirts compression, hoodies, shorts et training.","custom":false},
+    {"id":"cat10","name":"Sacs, Shakers & Hydratation","icon":"backpack","description":"Shakers PumpGains, gourdes 2.2L et sacs de sport.","custom":false}
   ],
   "products": [
     {"id":"prod_1","sku":"PG-C01-001","name":"Gorilla Whey Concentrate 2kg","category":"cat1","brand":"PumpGains","price":489,"stock":24,"rating":4.9,"reviewsCount":17,"image":"assets/products/whey_1.jpg","description":"Formule riche en acides amines essentiels concue pour accelerer la synthese musculaire. Dissolution rapide sans grumeaux, ideale apres l'entrainement.","options":["Chocolat","Vanille","Fraise"],"tags":["cat1","pumpgains","mass","strength"],"goals":["mass","strength"],"oldPrice":549,"servings":66,"proteinPerServing":24,"servingSize":"30g"},

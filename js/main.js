@@ -6,7 +6,7 @@ import { addToCart, bindCartForms, clearCart, closeCartDrawer, downloadOrderPDF,
 import { addCoachStackToCart, bindCoachForm, clearCompare, renderCoachPage, renderComparePage, renderCompareRadar, toggleCompare, updateCompareBadge } from "./coach.js";
 import { bindAccountForms, bindHomeInteractions, bindReviewForm, bindShopInteractions, renderAccountPage, renderHomePage, renderProductPage, renderShopPage, setShopCategory, toggleWishlist } from "./shop.js";
 import { bindAdminInteractions, handleAdminAction, renderAdminPage, resetAdminFilters } from "./admin.js";
-import { bindImageFallbacks, esc, flyToCart, showToast } from "./utils.js";
+import { bindImageFallbacks, esc, flyToCart, showToast, tablerIcon } from "./utils.js";
 
 // Ici on applique le theme sombre ou clair et on met a jour l'icone
 function applyTheme(theme) {
@@ -14,7 +14,7 @@ function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", val);
   localStorage.setItem(STORAGE_KEYS.theme, val);
   const icon = document.getElementById("theme-icon");
-  if (icon) icon.textContent = val === "dark" ? "☀️" : "🌙";
+  if (icon) icon.innerHTML = tablerIcon(val === "dark" ? "sun" : "moon");
 }
 
 // Ici on met a jour l'en-tete, la barre d'annonce et le pied de page
@@ -96,7 +96,7 @@ function renderRoute() {
   if (settings.maintenanceMode && (!user || user.role !== "admin") && route !== "login") {
     app.innerHTML = `<section class="mx-auto max-w-xl px-4 py-20 text-center">
       <div class="${UI.card} p-10">
-        <div class="mb-4 text-6xl">🦍</div>
+        <div class="mb-4 text-6xl">${tablerIcon("barbell")}</div>
         <h1 class="font-display text-3xl uppercase text-[var(--accent)]">${esc(t("maintenance_t"))}</h1>
         <p class="mt-3 text-[var(--text-soft)]">${esc(t("maintenance_d"))}</p>
         <a href="#/login" class="${UI.btnSecondary} mt-6 text-xs">${esc(t("nav_login"))}</a>

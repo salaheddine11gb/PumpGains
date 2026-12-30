@@ -62,11 +62,11 @@ export const GOALS = [
 
 // Paliers de fidelite Gorilla Rank (total des commandes livrees)
 export const GORILLA_RANKS = [
-  { id: "bebe_singe", nameFr: "Bebe Singe", nameEn: "Baby Ape", nameAr: "قرد صغير", min: 0, discount: 0, icon: "🐒" },
-  { id: "chimpanze", nameFr: "Chimpanze", nameEn: "Chimpanzee", nameAr: "شمبانزي", min: 1000, discount: 3, icon: "🦍" },
-  { id: "orang_outan", nameFr: "Orang-outan", nameEn: "Orangutan", nameAr: "إنسان الغاب", min: 3000, discount: 5, icon: "💪" },
-  { id: "gorille", nameFr: "Gorille", nameEn: "Gorilla", nameAr: "غوريلا", min: 6000, discount: 8, icon: "🔥" },
-  { id: "dos_argente", nameFr: "Dos Argente", nameEn: "Silverback", nameAr: "الظهر الفضي", min: 12000, discount: 12, icon: "👑" }
+  { id: "bebe_singe", nameFr: "Bebe Singe", nameEn: "Baby Ape", nameAr: "قرد صغير", min: 0, discount: 0, icon: "user" },
+  { id: "chimpanze", nameFr: "Chimpanze", nameEn: "Chimpanzee", nameAr: "شمبانزي", min: 1000, discount: 3, icon: "user-star" },
+  { id: "orang_outan", nameFr: "Orang-outan", nameEn: "Orangutan", nameAr: "إنسان الغاب", min: 3000, discount: 5, icon: "barbell" },
+  { id: "gorille", nameFr: "Gorille", nameEn: "Gorilla", nameAr: "غوريلا", min: 6000, discount: 8, icon: "flame" },
+  { id: "dos_argente", nameFr: "Dos Argente", nameEn: "Silverback", nameAr: "الظهر الفضي", min: 12000, discount: 12, icon: "crown" }
 ];
 
 export const ORDER_STATUSES = ["pending", "confirmed", "shipped", "delivered", "cancelled"];

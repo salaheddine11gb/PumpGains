@@ -4,7 +4,7 @@ import { categoryDescription, productDescription, productName } from "./catalog-
 import { catName, getLang, optionLabel, t, translateFor, translateLiteral } from "./i18n.js";
 import { buildBackupPayload, categoriesRepo, couponsRepo, ensureSeeded, getSettings, ordersRepo, productsRepo, restoreBackupPayload, saveSettings, usersRepo } from "./storage.js";
 import { downloadOrderPDF } from "./cart.js";
-import { animateCounter, bindImageFallbacks, clampNumber, confirmDialog, debounce, esc, exportCSV, formatDate, formatDH, isValidImageUrl, resizeImageFile, showToast } from "./utils.js";
+import { animateCounter, bindImageFallbacks, clampNumber, confirmDialog, debounce, esc, exportCSV, formatDate, formatDH, isValidImageUrl, resizeImageFile, showToast, tablerIcon } from "./utils.js";
 
 let adminState = { search: "", f1: "", f2: "", sortKey: "", sortDir: "asc", page: 1, perPage: 10, dashPeriod: "year", dashCat: "" };
 let dashCharts = {};
@@ -85,14 +85,14 @@ function getEntityConfig(entity) {
         { key: "type", label: "Origine", options: [{ value: "seed", label: "Standard" }, { value: "custom", label: "Personnalisee" }], match: (r, v) => v === "custom" ? Boolean(r.custom) : !r.custom }
       ],
       columns: [
-        { key: "icon", label: "Icone", render: r => `<span class="text-xl">${esc(r.icon || "💪")}</span>` },
+        { key: "icon", label: "Icone", render: r => `<span class="text-xl">${tablerIcon(r.icon || "barbell")}</span>` },
         { key: "id", label: "ID", render: r => `<span class="text-xs font-mono">${esc(r.id)}</span>` },
         { key: "name", label: "Nom", render: r => `<span class="font-bold">${esc(catName(r))}</span>` },
         { key: "count", label: "Produits", render: r => String(productsRepo.getAll().filter(p => p.category === r.id).length) }
       ],
       fields: [
         { name: "name", label: "Nom de categorie", type: "text", required: true },
-        { name: "icon", label: "Emoji / Icone", type: "text", required: true },
+        { name: "icon", label: "Icone Tabler", type: "text", required: true },
         { name: "description", label: "Description", type: "textarea", required: true }
       ]
     },
@@ -177,20 +177,20 @@ function getEntityConfig(entity) {
 function renderAdminShell(activeTab, bodyHtml) {
   requireAdmin();
   const links = [
-    ["dashboard", "📊", t("adm_dashboard")],
-    ["products", "📦", t("adm_products")],
-    ["categories", "🏷️", t("adm_categories")],
-    ["orders", "🧾", t("adm_orders")],
-    ["users", "👥", t("adm_users")],
-    ["coupons", "🎟️", t("adm_coupons")],
-    ["settings", "⚙️", t("adm_settings")]
+    ["dashboard", "chart-bar", t("adm_dashboard")],
+    ["products", "package", t("adm_products")],
+    ["categories", "tags", t("adm_categories")],
+    ["orders", "receipt", t("adm_orders")],
+    ["users", "users", t("adm_users")],
+    ["coupons", "ticket", t("adm_coupons")],
+    ["settings", "settings", t("adm_settings")]
   ];
   return `<section class="mx-auto max-w-7xl px-4 py-8">
     <div class="grid gap-6 lg:grid-cols-12">
       <aside class="${UI.card} h-fit p-3 lg:col-span-3">
         <div class="mb-3 px-3 pt-2 text-xs font-extrabold uppercase tracking-wider text-[var(--accent)]">${esc(t("admin_panel"))}</div>
         <nav class="flex flex-wrap gap-1 lg:flex-col">
-          ${links.map(([slug, ic, lbl]) => `<a href="#/admin/${slug}" class="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-bold transition ${activeTab === slug ? "bg-[var(--accent)] text-[#0A0D08]" : "text-[var(--text-soft)] hover:bg-[var(--surface-2)]"}"><span>${ic}</span><span>${esc(lbl)}</span></a>`).join("")}
+          ${links.map(([slug, ic, lbl]) => `<a href="#/admin/${slug}" class="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-bold transition ${activeTab === slug ? "bg-[var(--accent)] text-[#0A0D08]" : "text-[var(--text-soft)] hover:bg-[var(--surface-2)]"}"><i class="ti ti-${ic}" aria-hidden="true"></i><span>${esc(lbl)}</span></a>`).join("")}
         </nav>
       </aside>
       <div class="min-w-0 lg:col-span-9">${bodyHtml}</div>
@@ -275,12 +275,12 @@ function renderDashboardView() {
   const data = computeDashboardData();
   const catOpts = categoriesRepo.getAll().map(c => `<option value="${esc(c.id)}" ${adminState.dashCat === c.id ? "selected" : ""}>${esc(catName(c))}</option>`).join("");
   const kpiCards = [
-    [t("admin_revenue"), data.kpis.revenue, " DH", "💰"],
-    [t("adm_orders"), data.kpis.orders, "", "🧾"],
-    [t("admin_average_basket"), data.kpis.avgBasket, " DH", "🛒"],
-    [t("adm_users"), data.kpis.customerCount, "", "👥"],
-    [t("admin_pending"), data.kpis.pendingCount, "", "⏳"],
-    [t("admin_low_stock"), data.kpis.lowStockCount, "", "⚠️"]
+    [t("admin_revenue"), data.kpis.revenue, " DH", "cash"],
+    [t("adm_orders"), data.kpis.orders, "", "receipt"],
+    [t("admin_average_basket"), data.kpis.avgBasket, " DH", "shopping-cart"],
+    [t("adm_users"), data.kpis.customerCount, "", "users"],
+    [t("admin_pending"), data.kpis.pendingCount, "", "hourglass"],
+    [t("admin_low_stock"), data.kpis.lowStockCount, "", "alert-triangle"]
   ];
   return `
     <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -296,7 +296,7 @@ function renderDashboardView() {
       </div>
     </div>
     <div class="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
-      ${kpiCards.map(([lbl, val, suf, ic]) => `<div class="${UI.card} p-4"><div class="flex items-center justify-between text-xs font-bold text-[var(--muted)]"><span>${esc(lbl)}</span><span>${ic}</span></div><div class="mt-2 font-display text-2xl text-[var(--accent)]" data-kpi="${val}" data-suffix="${esc(suf)}">0</div></div>`).join("")}
+      ${kpiCards.map(([lbl, val, suf, ic]) => `<div class="${UI.card} p-4"><div class="flex items-center justify-between text-xs font-bold text-[var(--muted)]"><span>${esc(lbl)}</span>${tablerIcon(ic)}</div><div class="mt-2 font-display text-2xl text-[var(--accent)]" data-kpi="${val}" data-suffix="${esc(suf)}">0</div></div>`).join("")}
     </div>
     <div class="grid gap-6 md:grid-cols-2">
       <div class="${UI.card} p-4"><h3 class="mb-3 text-sm font-bold uppercase">${esc(t("admin_revenue_month"))}</h3><div class="h-56"><canvas id="ch-line"></canvas></div></div>
@@ -371,10 +371,10 @@ function renderCrudList(entity) {
     <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
       <div>
         <h1 class="font-display text-2xl uppercase">${esc(cfg.title)} (${rows.length})</h1>
-        ${lowAlerts ? `<p class="text-xs font-bold text-amber-400">⚠️ ${esc(t("admin_low_stock_alert", { count: lowAlerts }))}</p>` : ""}
+        ${lowAlerts ? `<p class="text-xs font-bold text-amber-400"><i class="ti ti-alert-triangle" aria-hidden="true"></i> ${esc(t("admin_low_stock_alert", { count: lowAlerts }))}</p>` : ""}
       </div>
       <div class="flex flex-wrap gap-2">
-        <button type="button" data-action="adm-csv" data-entity="${esc(entity)}" class="${UI.btnSecondary} text-xs">📥 ${esc(t("adm_export_csv"))}</button>
+        <button type="button" data-action="adm-csv" data-entity="${esc(entity)}" class="${UI.btnSecondary} text-xs"><i class="ti ti-download" aria-hidden="true"></i> ${esc(t("adm_export_csv"))}</button>
         ${entity !== "orders" ? `<a href="#/admin/${esc(entity)}/new" class="${UI.btnPrimary} text-xs">+ ${esc(t("adm_new"))}</a>` : ""}
       </div>
     </div>
@@ -521,12 +521,12 @@ function renderCrudDetails(entity, id) {
       <div class="flex flex-wrap items-center gap-2 pt-3">
         <select id="adm-order-status" data-id="${esc(item.id)}" class="${UI.input} w-auto py-1.5 text-sm">${ORDER_STATUSES.map(s => `<option value="${s}" ${item.status === s ? "selected" : ""}>${esc(t("status_" + s))}</option>`).join("")}</select>
         <button type="button" data-action="adm-order-status-btn" data-id="${esc(item.id)}" class="${UI.btnPrimary} text-xs">${esc(t("admin_apply_status"))}</button>
-        <a href="https://wa.me/${esc(waPhone)}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="${UI.btnSecondary} text-xs">💬 ${esc(t("admin_customer_whatsapp"))}</a>
-        <button type="button" data-action="download-pdf" data-order-id="${esc(item.id)}" class="${UI.btnSecondary} text-xs">📄 ${esc(t("admin_invoice_pdf"))}</button>
+        <a href="https://wa.me/${esc(waPhone)}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="${UI.btnSecondary} text-xs"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i> ${esc(t("admin_customer_whatsapp"))}</a>
+        <button type="button" data-action="download-pdf" data-order-id="${esc(item.id)}" class="${UI.btnSecondary} text-xs"><i class="ti ti-file-type-pdf" aria-hidden="true"></i> ${esc(t("admin_invoice_pdf"))}</button>
       </div>
     </div>`;
   } else {
-    extras = `<div class="mt-5 flex gap-2"><button type="button" data-action="adm-detail-pdf" data-title="${esc(cfg.title + " - " + detailName)}" class="${UI.btnSecondary} text-xs">📄 ${esc(t("adm_export_pdf"))}</button></div>`;
+    extras = `<div class="mt-5 flex gap-2"><button type="button" data-action="adm-detail-pdf" data-title="${esc(cfg.title + " - " + detailName)}" class="${UI.btnSecondary} text-xs"><i class="ti ti-file-type-pdf" aria-hidden="true"></i> ${esc(t("adm_export_pdf"))}</button></div>`;
   }
 
   return `<div id="adm-detail-card" class="${UI.card} p-6">
@@ -577,9 +577,9 @@ function renderSettingsView() {
       <button type="submit" class="${UI.btnPrimary}">${esc(t("acc_save"))}</button>
     </form>
     <div class="mt-8 flex flex-wrap gap-3 border-t border-[var(--border)] pt-6">
-      <button type="button" data-action="adm-backup-export" class="${UI.btnSecondary} text-sm">💾 ${esc(t("settings_export_backup"))}</button>
-      <label class="${UI.btnSecondary} text-sm cursor-pointer">📂 ${esc(t("settings_import_backup"))}<input id="adm-backup-import" type="file" accept="application/json" class="hidden"></label>
-      <button type="button" data-action="adm-reset-demo" class="${UI.btnDanger} text-sm">♻️ ${esc(t("settings_reset_demo"))}</button>
+      <button type="button" data-action="adm-backup-export" class="${UI.btnSecondary} text-sm"><i class="ti ti-device-floppy" aria-hidden="true"></i> ${esc(t("settings_export_backup"))}</button>
+      <label class="${UI.btnSecondary} text-sm cursor-pointer"><i class="ti ti-folder" aria-hidden="true"></i> ${esc(t("settings_import_backup"))}<input id="adm-backup-import" type="file" accept="application/json" class="hidden"></label>
+      <button type="button" data-action="adm-reset-demo" class="${UI.btnDanger} text-sm"><i class="ti ti-refresh" aria-hidden="true"></i> ${esc(t("settings_reset_demo"))}</button>
     </div>
   </div>`;
 }

@@ -297,12 +297,34 @@ export function bindImageFallbacks(root = document) {
   });
 }
 
-// Ici on genere un tableau d'etoiles simple en texte HTML
+const LEGACY_ICON_NAMES = {
+  "\u{1F95B}": "milk",
+  "\u26A1": "bolt",
+  "\u{1F9EC}": "dna",
+  "\u{1F6E1}\uFE0F": "shield-check",
+  "\u{1F525}": "flame",
+  "\u{1F3CB}\uFE0F": "barbell",
+  "\u{1F94A}": "barbell",
+  "\u{1F9E4}": "hand-grab",
+  "\u{1F455}": "shirt",
+  "\u{1F392}": "backpack",
+  "\u{1F4AA}": "barbell",
+  "\u{1F412}": "user",
+  "\u{1F98D}": "user-star",
+  "\u{1F451}": "crown"
+};
+
+export function tablerIcon(name, className = "") {
+  const normalizedName = LEGACY_ICON_NAMES[name] || name;
+  const iconName = /^[a-z0-9-]+$/.test(normalizedName) ? normalizedName : "category";
+  return `<i class="ti ti-${iconName}${className ? ` ${className}` : ""}" aria-hidden="true"></i>`;
+}
+
 export function starsText(rating) {
   const full = Math.round(clampNumber(rating, 0, 5, 4));
   let s = "";
   for (let i = 1; i <= 5; i++) {
-    s += i <= full ? "★" : "☆";
+    s += `<i class="ti ti-star${i <= full ? "-filled" : ""}" aria-hidden="true"></i>`;
   }
   return s;
 }
