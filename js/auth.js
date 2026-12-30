@@ -326,7 +326,8 @@ export function renderLoginPage() {
 
 // Ici on affiche la vue Inscription avec jauge de mot de passe et honeypot
 export function renderRegisterPage() {
-  const citiesOpts = MOROCCAN_CITIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+  const citiesOpts = `<option value="" disabled selected>${esc(t("field_city"))}</option>` +
+    MOROCCAN_CITIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
   return `<section class="mx-auto max-w-lg px-4 py-12">
     <div class="${UI.card} p-6 sm:p-8 shadow-2xl">
       <div class="mb-6 text-center">
@@ -341,26 +342,26 @@ export function renderRegisterPage() {
         </div>
         <div>
           <label for="reg-name" class="${UI.label}">${esc(t("field_name"))}</label>
-          <input id="reg-name" name="name" type="text" required class="${UI.input}" placeholder="Youssef Benali">
+          <input id="reg-name" name="name" type="text" autocomplete="name" required class="${UI.input}" placeholder="Youssef Benali">
         </div>
         <div class="grid gap-4 sm:grid-cols-2">
           <div>
             <label for="reg-email" class="${UI.label}">${esc(t("field_email"))}</label>
-            <input id="reg-email" name="email" type="email" required class="${UI.input}" placeholder="youssef@email.ma">
+            <input id="reg-email" name="email" type="email" autocomplete="email" required class="${UI.input}" placeholder="youssef@email.ma">
           </div>
           <div>
             <label for="reg-phone" class="${UI.label}">${esc(t("field_phone"))}</label>
-            <input id="reg-phone" name="phone" type="tel" required class="${UI.input}" placeholder="0612345678">
+            <input id="reg-phone" name="phone" type="tel" autocomplete="tel" required class="${UI.input}" placeholder="0612345678">
           </div>
         </div>
         <div>
           <label for="reg-city" class="${UI.label}">${esc(t("field_city"))}</label>
-          <select id="reg-city" name="city" required class="${UI.input}">${citiesOpts}</select>
+          <select id="reg-city" name="city" autocomplete="address-level2" required class="${UI.input}">${citiesOpts}</select>
         </div>
         <div class="grid gap-4 sm:grid-cols-2">
           <div>
             <label for="reg-password" class="${UI.label}">${esc(t("field_password"))}</label>
-            <input id="reg-password" name="password" type="password" required class="${UI.input}" placeholder="${esc(t("password_min_placeholder"))}">
+            <input id="reg-password" name="password" type="password" autocomplete="new-password" required class="${UI.input}" placeholder="${esc(t("password_min_placeholder"))}">
             <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-3)]">
               <div id="pw-strength-bar" class="h-full w-0 rounded-full transition-all duration-300"></div>
             </div>
@@ -368,7 +369,7 @@ export function renderRegisterPage() {
           </div>
           <div>
             <label for="reg-confirm" class="${UI.label}">${esc(t("field_password_confirm"))}</label>
-            <input id="reg-confirm" name="confirm" type="password" required class="${UI.input}" placeholder="••••••••">
+            <input id="reg-confirm" name="confirm" type="password" autocomplete="new-password" required class="${UI.input}" placeholder="••••••••">
           </div>
         </div>
         <label class="flex items-start gap-2 text-sm text-[var(--text-soft)] cursor-pointer">

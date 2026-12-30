@@ -7,6 +7,7 @@ import { bindImageFallbacks, clampNumber, confirmDialog, esc, formatDate, format
 
 let appliedCouponCode = "";
 let lastOrder = null;
+let cartFocusReturn = null;
 
 function cartKey() {
   const user = getCurrentUser();
@@ -166,14 +167,26 @@ export function computeCartSummary() {
 export function openCartDrawer() {
   renderCartDrawer();
   const wrap = document.getElementById("cart-drawer");
+  const active = document.activeElement;
+  cartFocusReturn = active instanceof HTMLElement && !wrap.contains(active)
+    ? active
+    : document.getElementById("header-cart-btn");
   wrap.classList.remove("pointer-events-none");
+  wrap.inert = false;
   wrap.setAttribute("aria-hidden", "false");
   document.getElementById("cart-drawer-backdrop").classList.add("is-open");
   document.getElementById("cart-drawer-panel").classList.add("is-open");
+  document.querySelector("#cart-drawer-panel button[data-action='close-cart']")?.focus();
 }
 
 export function closeCartDrawer() {
   const wrap = document.getElementById("cart-drawer");
+  const focusReturn = cartFocusReturn?.isConnected
+    ? cartFocusReturn
+    : document.getElementById("header-cart-btn");
+  if (wrap.contains(document.activeElement)) focusReturn?.focus();
+  cartFocusReturn = null;
+  wrap.inert = true;
   wrap.classList.add("pointer-events-none");
   wrap.setAttribute("aria-hidden", "true");
   document.getElementById("cart-drawer-backdrop").classList.remove("is-open");

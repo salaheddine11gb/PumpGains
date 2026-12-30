@@ -302,17 +302,17 @@ export function renderShopPage() {
     </div>
 
     <div class="${UI.card} mb-6 grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-7 items-end">
-      <div><label class="${UI.label}">${esc(t("filter_category"))}</label><select id="flt-cat" class="${UI.input} py-2 text-sm"><option value="">${esc(t("filter_all"))}</option>${catOpts}</select></div>
-      <div><label class="${UI.label}">${esc(t("filter_brand"))}</label><select id="flt-brand" class="${UI.input} py-2 text-sm"><option value="">${esc(t("filter_all"))}</option>${brandOpts}</select></div>
-      <div><label class="${UI.label}">${esc(t("filter_goal"))}</label><select id="flt-goal" class="${UI.input} py-2 text-sm"><option value="">${esc(t("filter_all"))}</option>${goalOpts}</select></div>
-      <div><label class="${UI.label}">${esc(t("filter_rating"))}</label><select id="flt-rating" class="${UI.input} py-2 text-sm">
+      <div><label for="flt-cat" class="${UI.label}">${esc(t("filter_category"))}</label><select id="flt-cat" class="${UI.input} py-2 text-sm"><option value="">${esc(t("filter_all"))}</option>${catOpts}</select></div>
+      <div><label for="flt-brand" class="${UI.label}">${esc(t("filter_brand"))}</label><select id="flt-brand" class="${UI.input} py-2 text-sm"><option value="">${esc(t("filter_all"))}</option>${brandOpts}</select></div>
+      <div><label for="flt-goal" class="${UI.label}">${esc(t("filter_goal"))}</label><select id="flt-goal" class="${UI.input} py-2 text-sm"><option value="">${esc(t("filter_all"))}</option>${goalOpts}</select></div>
+      <div><label for="flt-rating" class="${UI.label}">${esc(t("filter_rating"))}</label><select id="flt-rating" class="${UI.input} py-2 text-sm">
         <option value="0" ${shopState.minRating === 0 ? "selected" : ""}>${esc(t("filter_all"))}</option>
         <option value="4" ${shopState.minRating === 4 ? "selected" : ""}>4+</option>
         <option value="4.5" ${shopState.minRating === 4.5 ? "selected" : ""}>4.5+</option>
         <option value="4.8" ${shopState.minRating === 4.8 ? "selected" : ""}>4.8+</option>
       </select></div>
-      <div><label class="${UI.label}">${esc(t("filter_price_max"))}: <span id="flt-price-val">${shopState.maxPrice}</span> DH</label><input id="flt-price" type="range" min="50" max="3000" step="50" value="${shopState.maxPrice}" class="w-full accent-[var(--accent)]"></div>
-      <div><label class="${UI.label}">${esc(t("sort_label"))}</label><select id="flt-sort" class="${UI.input} py-2 text-sm">
+      <div><label for="flt-price" class="${UI.label}">${esc(t("filter_price_max"))}: <span id="flt-price-val">${shopState.maxPrice}</span> DH</label><input id="flt-price" type="range" min="50" max="3000" step="50" value="${shopState.maxPrice}" class="w-full accent-[var(--accent)]"></div>
+      <div><label for="flt-sort" class="${UI.label}">${esc(t("sort_label"))}</label><select id="flt-sort" class="${UI.input} py-2 text-sm">
         <option value="default" ${shopState.sort === "default" ? "selected" : ""}>${esc(t("sort_default"))}</option>
         <option value="price_asc" ${shopState.sort === "price_asc" ? "selected" : ""}>${esc(t("sort_price_asc"))}</option>
         <option value="price_desc" ${shopState.sort === "price_desc" ? "selected" : ""}>${esc(t("sort_price_desc"))}</option>

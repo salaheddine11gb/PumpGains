@@ -189,7 +189,7 @@ export function bindCoachForm() {
       </div>
       <div class="mt-6 border-t border-[var(--border)] pt-5">
         <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h3 class="font-display text-lg uppercase">${esc(t("coach_recommended_stack"))}</h3>
+          <h2 class="font-display text-lg uppercase">${esc(t("coach_recommended_stack"))}</h2>
           <span class="text-sm font-bold text-[var(--accent)]">${esc(formatDH(stack.total))} / ${esc(t("coach_per_month"))} · ${esc(formatDH(stack.perDay))} / ${esc(t("coach_per_day"))}</span>
         </div>
         ${stack.items.length ? `<div class="space-y-2.5">
