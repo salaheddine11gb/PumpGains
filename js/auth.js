@@ -284,8 +284,8 @@ export function renderLoginPage() {
             <button type="button" data-action="fill-demo" data-email="admin@app.com" data-pass="admin123" class="rounded bg-[var(--accent)] px-2 py-0.5 font-bold text-[#0A0D08] cursor-pointer">${esc(t("demo_fill"))}</button>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span><strong>${esc(t("role_customer"))}:</strong> user@app.com / user123</span>
-            <button type="button" data-action="fill-demo" data-email="user@app.com" data-pass="user123" class="rounded bg-[var(--surface-3)] px-2 py-0.5 font-bold text-[var(--text)] cursor-pointer">${esc(t("demo_fill"))}</button>
+            <span><strong>${esc(t("role_customer"))}:</strong> user@app.com / user1234</span>
+            <button type="button" data-action="fill-demo" data-email="user@app.com" data-pass="user1234" class="rounded bg-[var(--surface-3)] px-2 py-0.5 font-bold text-[var(--text)] cursor-pointer">${esc(t("demo_fill"))}</button>
           </div>
         </div>
       </div>`

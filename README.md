@@ -17,9 +17,9 @@ Visibles sur la page de connexion lorsque `SHOW_DEMO_ACCOUNTS = true` dans `js/c
 | Role | Email | Mot de passe |
 | :--- | :--- | :--- |
 | **Admin** | `admin@app.com` | `admin123` |
-| **Client** | `user@app.com` | `user123` |
+| **Client** | `user@app.com` | `user1234` |
 
-Les anciens comptes de demonstration sont mis a jour automatiquement lors du prochain lancement, sans supprimer les autres donnees locales.
+Les anciens comptes de demonstration sont mis a jour automatiquement lors du prochain lancement, sans supprimer les autres donnees locales. Le mot de passe du compte client de demonstration passe de `user123` a `user1234`.
 
 ## Fonctionnalites principales
 

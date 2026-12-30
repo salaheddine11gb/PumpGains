@@ -132,7 +132,7 @@ function makeSeedCoupons() {
 async function makeSeedUsers() {
   const defs = [
     { id: "usr_admin", name: "Admin PumpGains", email: "admin@app.com", phone: "0600000001", city: "Casablanca", address: "Boulevard Anfa, Casablanca", role: "admin", pw: "admin123", salt: "a1b2c3d4e5f60718293a4b5c6d7e8f90" },
-    { id: "usr_client", name: "Youssef Benali", email: "user@app.com", phone: "0612345678", city: "Casablanca", address: "Maarif, Rue Jean Jaures", role: "client", pw: "user123", salt: "b2c3d4e5f60718293a4b5c6d7e8f90a1" },
+    { id: "usr_client", name: "Youssef Benali", email: "user@app.com", phone: "0612345678", city: "Casablanca", address: "Maarif, Rue Jean Jaures", role: "client", pw: "user1234", salt: "b2c3d4e5f60718293a4b5c6d7e8f90a1" },
     { id: "usr_3", name: "Salma El Idrissi", email: "salma@mail.ma", phone: "0622334455", city: "Rabat", address: "Agdal, Avenue Fal Ould Oumeir", role: "client", pw: "Demo@1234", salt: "c3d4e5f60718293a4b5c6d7e8f90a1b2" },
     { id: "usr_4", name: "Hamza Tahiri", email: "hamza@mail.ma", phone: "0633445566", city: "Marrakech", address: "Gueliz, Avenue Mohammed V", role: "client", pw: "Demo@1234", salt: "d4e5f60718293a4b5c6d7e8f90a1b2c3" },
     { id: "usr_5", name: "Amina Berrada", email: "amina@mail.ma", phone: "0644556677", city: "Tanger", address: "Malabata, Residence Horizon", role: "client", pw: "Demo@1234", salt: "e5f60718293a4b5c6d7e8f90a1b2c3d4" },
@@ -154,7 +154,8 @@ async function makeSeedUsers() {
 async function migrateDemoAccounts() {
   const accounts = [
     { id: "usr_admin", oldEmail: "admin@pumpgains.ma", oldPassword: "Admin@123", email: "admin@app.com", password: "admin123" },
-    { id: "usr_client", oldEmail: "client@pumpgains.ma", oldPassword: "Client@123", email: "user@app.com", password: "user123" }
+    { id: "usr_client", oldEmail: "client@pumpgains.ma", oldPassword: "Client@123", email: "user@app.com", password: "user123" },
+    { id: "usr_client", oldEmail: "user@app.com", oldPassword: "user123", email: "user@app.com", password: "user1234" }
   ];
 
   for (const account of accounts) {
